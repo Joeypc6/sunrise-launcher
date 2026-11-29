@@ -1,0 +1,1 @@
+Performance: each ticking native mod block entity costs ~0.78 µs of host dispatch per tick (vanilla's are ~0)
