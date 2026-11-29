@@ -1,0 +1,1 @@
+A mod block whose id ends in `copper_chest` or `shulker_box` opens vanilla's 27-slot chest menu: containers.rs matches id suffixes in any namespace
