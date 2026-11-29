@@ -1,0 +1,1 @@
+Performance: a mod's energy push costs ~30 µs per tick, mostly host: ENERGY capability lookup ~2.5 µs, host.transaction(move_energy) ~17 µs of overhead, BE view copy ~7 µs
