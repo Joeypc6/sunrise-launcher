@@ -1,0 +1,1 @@
+Mod API (client): retained text, so a string a mod draws every frame isn't re-shaped and re-meshed each time
