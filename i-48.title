@@ -1,0 +1,1 @@
+Tooling: report Registrar refusals before a native build (run the mod's `register` in `cargo sunrise-mod check`), and let a mod run its own unit tests against the SDK
