@@ -1,0 +1,1 @@
+perf(modding): per-tick part lookups still SipHash string ids (entities, blocks, items), and the client mod tick reads its row twice

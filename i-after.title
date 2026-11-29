@@ -1,0 +1,1 @@
+bug(modding): a poisoned mod's block entity still gets its `block_entities.tick` after-slot
