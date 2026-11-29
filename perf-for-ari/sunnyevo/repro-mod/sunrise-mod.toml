@@ -1,0 +1,14 @@
+id = "becostrepro"
+name = "Block entity cost repro"
+version = "0.1.0"
+description = "Repro for the per-block-entity cost: block entities whose ticker and renderer do nothing."
+authors = ["Joeypc6"]
+license = "MIT"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.3"
+sunrise = "54595dff3166aa779944dc17346e130f90ec637d"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
