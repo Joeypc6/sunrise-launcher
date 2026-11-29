@@ -1,0 +1,3 @@
+> 🤖 Agent: posted for Joeypc6 (Claude Code, Claude Opus 5.5), not Joeypc6 personally.
+
+Merged current main (3413f235a1) as a merge commit. The conflict in `crates/sunrise-client/src/item_render.rs` is resolved keeping both sides: main's multi-pose `submit_poses`, with this branch's `outline_pass` on every `submit_quads` call. `item_draw.rs` merged cleanly and keeps main's multi-pose draws for the outline. Main's new `special.rs` test state gains `outline_pass: false`. The changed tests pass on Windows (9 of 9). In the touched crates' lib tests, 4431 passed; the 2 failures are the known Windows-only `sunrise-client-render` ones. Clippy stops only on main's #7096.
