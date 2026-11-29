@@ -1,0 +1,36 @@
+air-2000-none.hzperf: integrated server, 15.0 s, Sunrise 0.1.0 release, Windows x86_64, 20 threads
+health  TPS 20.4/20 · MSPT avg 4.2 · worst-second p95 15.0 · max 32.4 ms · 0 of 303 ticks over 50 ms
+        CPU 1.0 cores (system 0.0 of 20) · RSS 2.6 GB (+132 MB over the window) · 1 players · 4,907 chunks · 432 entities
+tick phases                      ms/tick   %MSPT  cpu ms  waited
+  level_overworld                    4.1    96.4     4.1     0.0   [s:level_overworld]
+    level_tick                       3.7    87.9     3.7     0.0   [s:level_tick]
+      tick_mobs                      1.1    25.4     1.1     0.0   [s:tick_mobs]
+        tick_creature_entities       1.0    23.5     1.0     0.0   [s:tick_creature_entities]
+          creature_prepare           0.9    22.0     0.9     0.0   [s:creature_prepare]
+      tick_carts                     0.5    12.2     0.5     0.0   [s:tick_carts]
+      tick_blocks                    0.5    12.0     0.5     0.0   [s:tick_blocks]
+        tb_entity_inside             0.1     2.9     0.1     0.0   [s:tb_entity_inside]
+        tb_scheduled                 0.1     2.3     0.1     0.0   [s:tb_scheduled]
+        tb_fluids                    0.1     1.8     0.1     0.0   [s:tb_fluids]
+      tick_lan                       0.4     9.8     0.4     0.0   [s:tick_lan]
+        lan_entity_states            0.2     4.5     0.2     0.0   [s:lan_entity_states]
+          lan_states_mobs            0.1     2.1     0.1     0.0   [s:lan_states_mobs]
+        lan_tick_level               0.1     3.0     0.1     0.0   [s:lan_tick_level]
+          lan_track_entities         0.1     2.2     0.1     0.0   [s:lan_track_entities]
+        lan_post_sync                0.1     1.3     0.1     0.0   [s:lan_post_sync]
+      tick_items                     0.4     9.1     0.4     0.0   [s:tick_items]
+      tick_block_entities            0.3     6.3     0.3     0.0   [s:tick_block_entities]
+  lan_guest_connections              0.1     2.2     0.1     0.0   [s:lan_guest_connections]
+    lan_guest_sim                    0.1     1.3     0.0     0.1   [s:lan_guest_sim]
+worst   32.4 ms at 13.7 s (level_overworld 32.2, lan_guest_connections 0.2) [k:600]
+        23.7 ms at 0.2 s (level_overworld 15.0, lan_guest_connections 0.2) [k:325]
+        16.1 ms at 2.9 s (level_overworld 15.7, lan_guest_connections 0.3) [k:383]
+        15.8 ms at 3.7 s (level_overworld 15.6, lan_guest_connections 0.2) [k:400]
+        15.0 ms at 3.3 s (level_overworld 14.7, lan_guest_connections 0.2) [k:392]
+net     out 560 KiB/s, in 0 KiB/s · per player out p50 560 KiB/s p95 560 KiB/s max 560 KiB/s [n:p1 max]
+world   minecraft:overworld 4,907 chunks 432 entities [d:minecraft:overworld] · ae2:spatial_storage 0 chunks 0 entities [d:ae2:spatial_storage] · minecraft:the_end 0 chunks 0 entities [d:minecraft:the_end]
+        by entity type (sampled ms/tick): minecraft:sheep 0.2 [e:minecraft:sheep] · minecraft:chicken 0.1 [e:minecraft:chicken] · minecraft:pig 0.1 [e:minecraft:pig] · minecraft:cow 0.0 [e:minecraft:cow]
+workers generate 0.31 cores · load 0.05 · mesh 0.04 · light 0.00 · other 0.00 (server)
+cost    spans 0.03 ms/tick (0.71% of the tick thread) · 0 samples dropped
+note    chunk coordinates and entity/block type names are included; no names, UUIDs, addresses, seed or world name
+next    sunrise-perf query ticks --worst 5 --side server · sunrise-perf query spans --slow --side server · sunrise-perf query series h:mspt_p95 s:level_overworld --from -900 --side server
