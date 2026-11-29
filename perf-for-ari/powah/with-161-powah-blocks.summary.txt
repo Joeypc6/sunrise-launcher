@@ -1,0 +1,68 @@
+with-161-powah-blocks.hzperf: integrated server, 20.1 s, Sunrise 0.1.0 release, Windows x86_64, 20 threads
+health  TPS 20.0/20 (1m 20.0) · MSPT avg 5.6 · worst-second p95 9.1 · max 85.1 ms · 2 of 403 ticks over 50 ms
+        CPU 0.2 cores (system 0.0 of 20) · RSS 1.6 GB (+0 MB over the window) · 1 players · 870 chunks · 243 entities
+tick phases                      ms/tick   %MSPT  cpu ms  waited
+  level_overworld                    5.6    97.3     5.6     0.0   [s:level_overworld]
+    level_tick                       5.5    96.1     5.5     0.0   [s:level_tick]
+      tick_mobs                      2.0    35.0     2.0     0.0   [s:tick_mobs]
+        tick_creature_entities       1.3    23.4     1.3     0.0   [s:tick_creature_entities]
+          creature_loop              1.1    20.0     1.1     0.0   [s:creature_loop]
+          creature_prepare           0.1     2.5     0.1     0.0   [s:creature_prepare]
+        spawn_natural                0.6    10.9     0.6     0.0   [s:spawn_natural]
+          sn_attempts                0.6    10.2     0.6     0.0   [s:sn_attempts]
+      tick_block_entities            1.7    29.6     1.7     0.0   [s:tick_block_entities]
+      tick_blocks                    0.8    14.1     0.8     0.0   [s:tick_blocks]
+        random_ticks                 0.6    10.5     0.6     0.0   [s:random_ticks]
+      tick_lan                       0.4     7.6     0.4     0.0   [s:tick_lan]
+        lan_entity_states            0.2     3.8     0.2     0.0   [s:lan_entity_states]
+          lan_states_mobs            0.1     2.5     0.1     0.0   [s:lan_states_mobs]
+        lan_tick_level               0.1     2.1     0.1     0.0   [s:lan_tick_level]
+          lan_track_entities         0.1     2.0     0.1     0.0   [s:lan_track_entities]
+      tick_items                     0.1     2.2     0.1     0.0   [s:tick_items]
+      tick_carts                     0.1     1.8     0.1     0.0   [s:tick_carts]
+  lan_guest_connections              0.1     2.1     0.1     0.0   [s:lan_guest_connections]
+    lan_guest_sim                    0.1     1.7     0.0     0.1   [s:lan_guest_sim]
+worst   85.1 ms at 13.3 s (level_overworld 84.9, lan_guest_connections 0.1) [k:2106]
+        68.1 ms at 3.3 s (level_overworld 67.9, lan_guest_connections 0.2) [k:1906]
+        19.4 ms at 0.7 s (level_overworld 19.0, lan_guest_connections 0.3) [k:1856]
+        15.0 ms at 0.8 s (level_overworld 14.5, lan_guest_connections 0.4) [k:1857]
+        13.2 ms at 1.0 s (level_overworld 12.8, lan_guest_connections 0.3) [k:1861]
+net     out 4 KiB/s, in 0 KiB/s · per player out p50 4 KiB/s p95 4 KiB/s max 4 KiB/s [n:p1 max]
+world   minecraft:overworld 870 chunks 243 entities [d:minecraft:overworld] · minecraft:the_end 0 chunks 0 entities [d:minecraft:the_end] · minecraft:the_nether 0 chunks 0 entities [d:minecraft:the_nether]
+        by entity type (sampled ms/tick): minecraft:rabbit 0.7 [e:minecraft:rabbit] · minecraft:polar_bear 0.2 [e:minecraft:polar_bear] · minecraft:bat 0.1 [e:minecraft:bat] · minecraft:squid 0.0 [e:minecraft:squid]
+workers mesh 0.01 cores · other 0.00 (server)
+cost    spans 0.03 ms/tick (0.46% of the tick thread) · 0 samples dropped
+with-161-powah-blocks.hzperf: client, 20.1 s, Sunrise 0.1.0 release, Windows x86_64, 20 threads
+health  FPS avg 30.0 · frame p50 33.3 · worst-second p95 34.0 · worst-second p99 34.5 · max 34.5 ms
+        CPU 0.2 cores (system 0.0 of 20) · RSS 1.6 GB (+0 MB over the window) · 637 chunks · 54 entities
+frame phases                 ms/frame  %frame  cpu ms  waited
+  renderer                        1.2     3.6     1.2     0.0   [s:renderer]
+    r_cameras                     0.4     1.1     0.4     0.0   [s:r_cameras]
+      visibility                  0.3     1.0     0.3     0.0   [s:visibility]
+    encode                        0.3     0.8     0.3     0.0   [s:encode]
+    r_acquire                     0.2     0.5     0.2     0.0   [s:r_acquire]
+    r_section_groups              0.1     0.3     0.1     0.0   [s:r_section_groups]
+    submit                        0.1     0.3     0.1     0.0   [s:submit]
+    r_prepare                     0.1     0.2     0.1     0.0   [s:r_prepare]
+  prepare                         0.8     2.3     0.8     0.0   [s:prepare]
+    pr_entities                   0.3     1.0     0.3     0.0   [s:pr_entities]
+      entity_geometry             0.3     1.0     0.3     0.0   [s:entity_geometry]
+        eg_block_entities         0.2     0.7     0.2     0.0   [s:eg_block_entities]
+        eg_ordered_entities       0.0     0.1     0.0     0.0   [s:eg_ordered_entities]
+    pr_hud                        0.3     0.9     0.3     0.0   [s:pr_hud]
+      hud                         0.3     0.9     0.3     0.0   [s:hud]
+    pr_frame                      0.0     0.1     0.0     0.0   [s:pr_frame]
+  tick                            0.4     1.3     0.4     0.0   [s:tick]
+    tp_animate                    0.1     0.4     0.1     0.0   [s:tp_animate]
+  update_world                    0.1     0.2     0.1     0.0   [s:update_world]
+    poll_remote                   0.0     0.1     0.0     0.0   [s:poll_remote]
+worst   39.9 ms at 0.7 s (renderer 1.5, prepare 0.8) [k:6728]
+        37.5 ms at 0.0 s [k:6706]
+        34.5 ms at 12.7 s (renderer 1.3, prepare 0.7) [k:7088]
+        34.5 ms at 14.6 s (renderer 1.1, prepare 0.7) [k:7145]
+        34.4 ms at 7.3 s (renderer 1.3, prepare 0.7) [k:6926]
+net     out 0 KiB/s, in 4 KiB/s · per player out p50 0 KiB/s p95 0 KiB/s max 0 KiB/s [n:p1 max]
+memory  unattributed_mb 1.5 GB (-0) [m:unattributed_mb] · reserved_mb 549 MB (+0) [m:renderer.gpu.reserved_mb] · allocated_mb 365 MB (+0) [m:renderer.gpu.allocated_mb]
+cost    0 samples dropped
+note    chunk coordinates and entity/block type names are included; no names, UUIDs, addresses, seed or world name
+next    sunrise-perf query ticks --worst 5 · sunrise-perf query spans --slow · sunrise-perf query series h:mspt_p95 s:level_overworld --from -900
