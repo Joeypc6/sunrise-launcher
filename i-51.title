@@ -1,0 +1,1 @@
+Performance: every native mod block entity in view costs ~3 µs per frame in the client's block-entity geometry pass, even with no renderer (vanilla's ≈ 0)
