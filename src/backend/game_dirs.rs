@@ -23,10 +23,13 @@ pub fn game_home() -> PathBuf {
     ))
 }
 
-/// Whether No AI is on: every AI feature hidden and off (`no_ai`, kept in the
-/// game's `sunrise-extras.txt` so the game reads the same switch).
+/// Whether No AI is on: every AI feature hidden and off (`no_ai`: `mod.sunrise_agent:false` in
+/// the game's `sunrise-mods.txt`, so the game reads the same switch). A setting saved before
+/// sunrise#7940 is migrated onto the mod list here.
 pub fn no_ai() -> bool {
-    crate::no_ai::is_on(&game_home())
+    let home = game_home();
+    crate::no_ai::migrate(&home);
+    crate::no_ai::is_on(&home)
 }
 
 /// Turns No AI on or off for the launcher and the game.

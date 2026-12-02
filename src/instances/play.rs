@@ -91,6 +91,8 @@ pub(super) fn follow_player(game_home: &Path, home: &Path) {
         let _ = fs::create_dir_all(to.parent().unwrap());
         let _ = fs::copy(consent, to);
     }
+    crate::no_ai::migrate(game_home);
+    crate::no_ai::migrate(home);
     let no_ai = crate::no_ai::is_on(game_home);
     if crate::no_ai::is_on(home) != no_ai {
         let _ = crate::no_ai::set(home, no_ai);

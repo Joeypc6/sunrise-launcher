@@ -252,6 +252,8 @@ fn an_instance_follows_the_players_answers() {
         r#"{"version":1}"#
     );
     assert!(crate::no_ai::is_on(&own));
+    let own_mods = fs::read_to_string(own.join("sunrise-mods.txt")).unwrap();
+    assert!(own_mods.contains("mod.sunrise_agent:false"), "{own_mods}");
     crate::no_ai::set(&main, false).unwrap();
     follow_player(&main, &own);
     assert!(!crate::no_ai::is_on(&own));
