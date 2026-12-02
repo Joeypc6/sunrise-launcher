@@ -3,6 +3,12 @@
 //! are offered as `game_<name>`, and calls go to it unchanged. `play` starts the game with
 //! the launcher's own control endpoint; a game the player started with Agent Control on answers
 //! on the game's default endpoint instead. The child talks to whichever of them answers.
+//!
+//! The launcher keeps no list of the game's tools and reads no game status itself, so the set
+//! follows the selected game's `sunrise-ctl`: since sunrise#7940 the engine diagnostics (`bench`,
+//! `memory`, `narration`, `mount-menu`, `friends`, `profile`, `lan close`) are `sunrise-dev` steps
+//! and drop out of `game_*`, and `game_wait_ready` is that `sunrise-ctl`'s `wait-ready` (which
+//! reads `status.ready` there, `pending_chunks` in older games).
 use serde_json::{json, Value};
 use std::ffi::OsString;
 use std::io::{BufRead, BufReader, Write};

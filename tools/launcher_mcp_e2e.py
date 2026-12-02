@@ -178,6 +178,8 @@ def no_ai_scenario(launcher, env, home):
     r = run('no-ai', 'on')
     assert r.returncode == 0, r
     assert 'noAi:true' in (home / 'sunrise-extras.txt').read_text()
+    # sunrise#7940: agent control is the built-in mod sunrise_agent; No AI turns it off.
+    assert 'mod.sunrise_agent:false' in (home / 'sunrise-mods.txt').read_text()
     try:
         m.call('links')
         raise AssertionError('links ran under No AI')
@@ -193,6 +195,7 @@ def no_ai_scenario(launcher, env, home):
     assert run('versions', '--installed', '--json').returncode == 0
     assert run('no-ai', 'off').returncode == 0
     assert json.loads(run('no-ai', '--json').stdout) == {'no_ai': False}
+    assert 'mod.sunrise_agent' not in (home / 'sunrise-mods.txt').read_text()
     return {'no_ai': 'refused'}
 
 
