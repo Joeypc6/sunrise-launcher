@@ -1,0 +1,1 @@
+Fonts: the TrueType provider maps each glyph to one codepoint only, so codepoints that share a glyph fall through to a later font
